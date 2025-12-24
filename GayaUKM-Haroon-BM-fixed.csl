@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0">
+  <info>
+    <title>Gaya UKM (Haroon) - Bahasa Melayu (Dibaiki et al.,)</title>
+    <id>http://www.zotero.org/styles/gaya-ukm-haroon-bm-fixed-et-al-comma</id>
+    <link href="http://www.zotero.org/styles/gaya-ukm-haroon-bm-fixed-et-al-comma" rel="self"/>
+    <author>
+      <name>ChatGPT</name>
+    </author>
+    <category citation-format="author-date"/>
+    <category field="generic-base"/>
+    <updated>2025-12-24T00:00:00+00:00</updated>
+    <summary>
+      Dibaiki supaya sitasi dalam teks menggunakan "Huang et al., 2021" (bukan "Huang, Zhang et al. 2021")
+      dan memastikan koma selepas "et al." apabila tahun dipisahkan dengan koma.
+    </summary>
+  </info>
+
+  <macro name="author">
+    <choose>
+      <if variable="author">
+        <names variable="author" delimiter=", " et-al-min="3" et-al-use-first="1">
+          <name name-as-sort-order="all" sort-separator=", " initialize-with=". " delimiter=", "/>
+          <et-al/>
+        </names>
+      </if>
+      <else-if variable="editor">
+        <names variable="editor" delimiter=", " et-al-min="3" et-al-use-first="1">
+          <name name-as-sort-order="all" sort-separator=", " initialize-with=". " delimiter=", "/>
+          <et-al/>
+        </names>
+      </else-if>
+      <else>
+        <text term="anonymous" form="short"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="issued-year">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </if>
+      <else>
+        <text term="no date" form="short"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="title">
+    <text variable="title"/>
+  </macro>
+
+  <macro name="container-title">
+    <text variable="container-title" font-style="italic"/>
+  </macro>
+
+  <macro name="publisher">
+    <group delimiter=": ">
+      <text variable="publisher-place"/>
+      <text variable="publisher"/>
+    </group>
+  </macro>
+
+  <macro name="access">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="doi: "/>
+      </if>
+      <else-if variable="URL">
+        <text variable="URL"/>
+      </else-if>
+    </choose>
+  </macro>
+
+  <citation disambiguate-add-year-suffix="true" collapse="year">
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <!-- comma delimiter here yields: Huang et al., 2021 -->
+      <group delimiter=", ">
+        <text macro="author"/>
+        <text macro="issued-year"/>
+      </group>
+    </layout>
+  </citation>
+
+  <bibliography hanging-indent="true" line-spacing="1.0" entry-spacing="0">
+    <sort>
+      <key macro="author"/>
+      <key macro="issued-year"/>
+      <key variable="title"/>
+    </sort>
+    <layout suffix=".">
+      <group delimiter=". ">
+        <text macro="author"/>
+        <group delimiter=" ">
+          <text macro="issued-year" prefix="("/>
+          <text value=")" suffix=""/>
+        </group>
+        <text macro="title"/>
+        <choose>
+          <if type="article-journal">
+            <group delimiter=", ">
+              <text macro="container-title"/>
+              <group delimiter=" ">
+                <text variable="volume"/>
+                <text variable="issue" prefix="(" suffix=")"/>
+              </group>
+              <text variable="page"/>
+            </group>
+          </if>
+          <else-if type="book">
+            <text macro="publisher"/>
+          </else-if>
+          <else>
+            <text macro="publisher"/>
+          </else>
+        </choose>
+        <text macro="access"/>
+      </group>
+    </layout>
+  </bibliography>
+
+  <locale xml:lang="ms-MY">
+    <terms>
+      <term name="and">dan</term>
+      <term name="in">dalam</term>
+      <term name="anonymous">tanpa nama</term>
+      <term name="no date">t.t.</term>
+      <term name="page">hlm.</term>
+    </terms>
+  </locale>
+</style>
